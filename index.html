@@ -3,66 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Del Rei — MMORPG de três reinos</title>
-  <meta name="description" content="Del Rei é um MMORPG de PvP entre três reinos — Floresta, Gelo e Deserto. Acesso de testadores em desenvolvimento.">
+  <title>Del Rei — Três Reinos. Uma Coroa.</title>
+  <meta name="description" content="Del Rei é um MMORPG brasileiro de aventura e PvP entre três reinos: Floresta, Gelo e Deserto. 142 habilidades, 215+ criaturas, 14 chefes exóticos e 304 missões.">
   <link rel="icon" type="image/png" href="assets/icone.png">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #101516;
-      --bg-panel: #151d1e;
-      --bg-panel-soft: #1a2426;
+      --bg: #0c1112;
+      --bg-alt: #11181a;
+      --panel: #151e20;
+      --panel-hi: #1b2628;
       --border: #5c5442;
-      --border-soft: rgba(92, 84, 66, 0.55);
-      --text: #f0e6d0;
-      --muted: #adbdb7;
+      --border-soft: rgba(92, 84, 66, 0.45);
+      --text: #f3ead6;
+      --muted: #b4c2bc;
       --gold: #ffd46e;
-      --gold-dark: #c99733;
-      --floresta: #86b86a;
-      --gelo: #8ec5e8;
-      --deserto: #e5a962;
+      --gold-2: #e2aa3b;
+      --floresta: #7ec262;
+      --gelo: #78c1ef;
+      --deserto: #eba654;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(126, 194, 98, 0.08), transparent 36%),
+        radial-gradient(circle at 82% 0%, rgba(120, 193, 239, 0.08), transparent 38%),
+        var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
     }
 
-    a {
-      color: var(--gold);
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.92em;
-      background: rgba(255, 212, 110, 0.1);
-      color: var(--gold);
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 24px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: rgba(12, 17, 18, 0.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.94rem;
+    }
+
+    .nav a {
+      color: var(--text);
+      opacity: 0.9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav a:hover { color: var(--gold); opacity: 1; }
+
+    .btn-nav {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffe08a 0%, #d8a336 100%);
+      color: #16130b !important;
+      font-weight: 700 !important;
+      opacity: 1 !important;
     }
 
     /* Hero */
     .hero {
       position: relative;
-      min-height: 520px;
+      min-height: 640px;
+      padding-top: 66px;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -73,62 +126,55 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(16, 21, 22, 0.62) 0%, rgba(16, 21, 22, 0.80) 58%, rgba(16, 21, 22, 1) 100%),
+        linear-gradient(90deg, rgba(12, 17, 18, 0.92) 0%, rgba(12, 17, 18, 0.72) 52%, rgba(12, 17, 18, 0.35) 100%),
+        linear-gradient(180deg, rgba(12, 17, 18, 0.35) 0%, rgba(12, 17, 18, 0.15) 55%, rgba(12, 17, 18, 1) 100%),
         url("assets/entrada-ilha.png");
       background-size: cover;
-      background-position: center 42%;
-      filter: saturate(0.95);
+      background-position: center 44%;
     }
 
     .hero-inner {
       position: relative;
       z-index: 1;
-      padding: 64px 0 72px;
-      max-width: 720px;
+      padding: 72px 0 88px;
+      max-width: 680px;
     }
 
-    .brand {
-      display: flex;
+    .eyebrow {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .brand img {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(21, 29, 30, 0.9);
-      padding: 4px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 5px 13px;
+      gap: 8px;
+      padding: 5px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 212, 110, 0.55);
-      background: rgba(255, 212, 110, 0.14);
+      border: 1px solid rgba(255, 212, 110, 0.5);
+      background: rgba(255, 212, 110, 0.12);
       color: var(--gold);
       font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2.8rem, 6vw, 4.4rem);
-      line-height: 1.05;
-      color: var(--gold);
-      letter-spacing: 0.03em;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+      margin: 0 0 16px;
+      font-size: clamp(2.8rem, 6.2vw, 4.7rem);
+      line-height: 1.04;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.55);
     }
 
-    .subtitle {
-      margin: 0 0 28px;
-      font-size: clamp(1.05rem, 2.2vw, 1.28rem);
-      color: var(--text);
-      max-width: 610px;
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      color: #e4dcc8;
+      max-width: 590px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
 
     .cta-row {
@@ -142,31 +188,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 24px;
+      gap: 10px;
+      padding: 15px 28px;
       border-radius: 10px;
+      font-size: 1.04rem;
       font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      text-decoration: none !important;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-    }
+    .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
-      background: linear-gradient(180deg, #ffe08a 0%, #d8a63c 100%);
+      background: linear-gradient(180deg, #ffe291 0%, #d8a234 100%);
       color: #16130b;
-      border: 1px solid #f7dc88;
-      box-shadow: 0 8px 24px rgba(216, 166, 60, 0.28);
+      border: 1px solid #fae08e;
+      box-shadow: 0 12px 30px rgba(216, 162, 52, 0.32);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(180deg, #ffe8a3 0%, #e4b44a 100%);
+      box-shadow: 0 16px 36px rgba(216, 162, 52, 0.44);
     }
 
     .btn-secondary {
-      background: rgba(21, 29, 30, 0.85);
+      background: rgba(21, 30, 32, 0.82);
       color: var(--text);
       border: 1px solid var(--border);
     }
@@ -176,56 +221,125 @@
       color: var(--gold);
     }
 
-    .hero-note {
+    .hero-meta {
       margin-top: 16px;
       font-size: 0.9rem;
       color: var(--muted);
     }
 
-    /* Sections */
-    section {
-      padding: 52px 0;
+    /* Stats strip */
+    .stats {
+      margin-top: -40px;
+      position: relative;
+      z-index: 2;
     }
 
-    section + section {
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .stat {
+      text-align: center;
+      padding: 6px 8px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .stat small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    section.alt {
+      background: var(--bg-alt);
       border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .section-tag {
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 8px;
+      display: block;
     }
 
     h2 {
-      margin: 0 0 8px;
-      font-size: 1.75rem;
-      color: var(--gold);
-      letter-spacing: 0.01em;
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+      line-height: 1.15;
+      color: var(--text);
     }
 
-    .section-lead {
-      margin: 0 0 26px;
+    .section-head p {
+      margin: 0;
       color: var(--muted);
-      max-width: 680px;
+      font-size: 1.04rem;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
     .card {
-      background: var(--bg-panel);
+      background: var(--panel);
       border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 26px 24px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border);
     }
 
     .card h3 {
       margin: 0 0 8px;
-      font-size: 1.15rem;
+      font-size: 1.28rem;
       color: var(--text);
     }
 
@@ -235,340 +349,608 @@
       font-size: 0.96rem;
     }
 
-    .reino-dots {
+    /* Reino cards */
+    .reino-card {
+      position: relative;
+      overflow: hidden;
+      padding-top: 30px;
+    }
+
+    .reino-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .reino-floresta::before { background: var(--floresta); }
+    .reino-gelo::before { background: var(--gelo); }
+    .reino-deserto::before { background: var(--deserto); }
+
+    .reino-floresta:hover { border-color: rgba(126, 194, 98, 0.7); }
+    .reino-gelo:hover { border-color: rgba(120, 193, 239, 0.7); }
+    .reino-deserto:hover { border-color: rgba(235, 166, 84, 0.7); }
+
+    .reino-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .reino-floresta .reino-badge { color: var(--floresta); }
+    .reino-gelo .reino-badge { color: var(--gelo); }
+    .reino-deserto .reino-badge { color: var(--deserto); }
+
+    .meta-line {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.85rem;
+      color: var(--text);
+      opacity: 0.88;
+    }
+
+    /* Class cards */
+    .spec-pills {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin: 12px 0 14px;
+    }
+
+    .pill {
+      padding: 4px 11px;
+      border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
-    }
-
-    .dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--text);
-    }
-
-    .dot::before {
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot-floresta::before { background: var(--floresta); }
-    .dot-gelo::before { background: var(--gelo); }
-    .dot-deserto::before { background: var(--deserto); }
-
-    /* Steps */
-    .steps {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .step {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 18px 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      flex: 0 0 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 212, 110, 0.14);
-      border: 1px solid rgba(255, 212, 110, 0.5);
+      background: rgba(255, 212, 110, 0.12);
+      border: 1px solid rgba(255, 212, 110, 0.35);
       color: var(--gold);
-      font-weight: 700;
+    }
+
+    .skill-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .skill-list li + li { margin-top: 5px; }
+
+    /* Feature cards */
+    .feat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-size: 1.25rem;
+      background: rgba(255, 212, 110, 0.12);
+      border: 1px solid rgba(255, 212, 110, 0.35);
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* Download / Steps */
+    .download-panel {
+      background:
+        linear-gradient(135deg, rgba(255, 212, 110, 0.08) 0%, rgba(21, 30, 32, 0.98) 55%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 36px;
+    }
+
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0 30px;
+    }
+
+    .step {
+      background: rgba(12, 17, 18, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #16130b;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
     }
 
     .step h3 {
-      margin: 0 0 4px;
-      font-size: 1.02rem;
+      margin: 0 0 6px;
+      font-size: 1.05rem;
     }
 
     .step p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
-    /* Release box */
-    .release-box {
-      background: var(--bg-panel-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+    .download-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
     }
 
-    .release-head {
+    .smartscreen-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    /* Updates */
+    .updates-list {
+      display: grid;
+      gap: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .update-card {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px 24px;
+    }
+
+    .update-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .release-tag {
-      font-size: 1.25rem;
+    .update-title {
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--gold);
     }
 
-    .release-meta {
+    .update-date {
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 0.9rem;
     }
 
-    .release-notes {
+    .update-body {
       margin: 0;
       white-space: pre-wrap;
       font-family: inherit;
-      color: var(--text);
       font-size: 0.95rem;
-      background: rgba(16, 21, 22, 0.55);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 14px 16px;
-    }
-
-    .req-list {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-    }
-
-    .req-list li + li {
-      margin-top: 6px;
+      color: var(--text);
+      opacity: 0.94;
     }
 
     footer {
       border-top: 1px solid var(--border-soft);
-      padding: 28px 0 42px;
+      padding: 32px 0 44px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 18px;
     }
 
-    @media (max-width: 820px) {
-      .grid-3, .grid-2, .steps {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-3, .steps-3 { grid-template-columns: 1fr; }
+    }
 
-      .hero {
-        min-height: 440px;
-      }
+    @media (max-width: 680px) {
+      .nav a:not(.btn-nav) { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .download-panel { padding: 28px 20px; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="brand">
-        <img src="assets/icone.png" alt="Coroa do Del Rei">
-        <span class="badge">Acesso de testadores · Em desenvolvimento</span>
-      </div>
-      <h1>Del Rei</h1>
-      <p class="subtitle">
-        Um MMORPG de aventura e PvP entre três reinos — Floresta, Gelo e Deserto.
-        Baixe o launcher oficial para jogar e receber atualizações incrementais automaticamente.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/launcher.zip">
-          Baixar Launcher (Windows)
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/YuriBorrmann/delrei-site/releases/latest">
-          Ver releases / pacote manual
-        </a>
-      </div>
-      <p class="hero-note">
-        Build de teste fechada para Windows 64-bit. O launcher baixa só o que mudou (dados, código, arte ou áudio).
-      </p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="#">
+        <img src="assets/icone.png" alt="Del Rei">
+        <span>DEL REI</span>
+      </a>
+      <nav class="nav">
+        <a href="#reinos">Os Reinos</a>
+        <a href="#classes">Classes</a>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#atualizacoes">Atualizações</a>
+        <a class="btn-nav" href="#jogar">Jogar agora</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section>
-      <div class="container">
-        <h2>O mundo de Del Rei</h2>
-        <p class="section-lead">
-          Comece na Ilha Inicial, escolha seu reino e explore continentes cheios de missões, chefes exóticos e disputas de território.
-        </p>
-        <div class="grid-3">
-          <article class="card">
-            <div class="reino-dots">
-              <span class="dot dot-floresta">Floresta</span>
-              <span class="dot dot-gelo">Gelo</span>
-              <span class="dot dot-deserto">Deserto</span>
-            </div>
-            <h3>Três reinos em guerra</h3>
-            <p>
-              Três continentes distintos ligados por uma grande área comum disputada, com fortes, muralhas e invasões aos reis.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Três classes e especializações</h3>
-            <p>
-              Jogue de Guerreiro, Mago ou Arqueiro, evolua sua árvore de habilidades ativas e passivas, e personalize seu equipamento.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Chefes exóticos e montarias</h3>
-            <p>
-              Enfrente encontros únicos em grupo com disputa de saque por dado, conquiste montarias e suba no ranking semanal.
-            </p>
-          </article>
-        </div>
+  <section class="hero" style="padding: 66px 0 0;">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="eyebrow">MMORPG Brasileiro · Em desenvolvimento</div>
+      <h1>Três Reinos.<br><span>Uma Coroa.</span></h1>
+      <p class="hero-lead">
+        Explore três continentes vivos, enfrente chefes exóticos em grupo, domine 142 habilidades
+        e lute pelo domínio da Área Comum — até o trono do rei inimigo.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/DelReiLauncher.exe">
+          Baixar Del Rei
+        </a>
+        <a class="btn btn-secondary" href="#atualizacoes">
+          Ver atualizações
+        </a>
       </div>
-    </section>
+      <p class="hero-meta">Grátis para Windows · Launcher leve (~230 KB) que instala e mantém tudo atualizado</p>
+    </div>
+  </section>
 
-    <section>
-      <div class="container">
-        <h2>Como instalar e jogar</h2>
-        <p class="section-lead">
-          Você não precisa instalar Godot nem compilar nada. O launcher cuida de baixar e manter a versão certa.
+  <div class="container stats">
+    <div class="stats-grid">
+      <div class="stat">
+        <strong>3</strong>
+        <span>Reinos</span>
+        <small>110 zonas no mapa</small>
+      </div>
+      <div class="stat">
+        <strong>142</strong>
+        <span>Habilidades</span>
+        <small>82 ativas · 60 passivas</small>
+      </div>
+      <div class="stat">
+        <strong>215+</strong>
+        <span>Criaturas</span>
+        <small>124 famílias · 91 raras</small>
+      </div>
+      <div class="stat">
+        <strong>14</strong>
+        <span>Chefes Exóticos</span>
+        <small>+ 3 Reis e Guarda Real</small>
+      </div>
+      <div class="stat">
+        <strong>304</strong>
+        <span>Missões</span>
+        <small>Do nível 1 ao 60</small>
+      </div>
+      <div class="stat">
+        <strong>6</strong>
+        <span>Raridades</span>
+        <small>10 slots até Mítico</small>
+      </div>
+    </div>
+  </div>
+
+  <section id="reinos">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">O Mundo</span>
+        <h2>Escolha sua bandeira</h2>
+        <p>
+          Sua jornada começa na Ilha Inicial. Ao alcançar o continente, jure lealdade a um dos três reinos
+          e dispute fortes, rotas e o trono central.
         </p>
-        <ol class="steps">
-          <li class="step">
+      </div>
+      <div class="grid-3">
+        <article class="card reino-card reino-floresta">
+          <span class="reino-badge">Reino da Floresta</span>
+          <h3>Matas, raízes e ruínas antigas</h3>
+          <p>
+            Florestas densas guardadas por bestas selvagens, duendes e espíritos do bosque.
+            Uma terra de emboscadas e trilhas escondidas.
+          </p>
+          <div class="meta-line">Capital: <strong>Cidade Raiz</strong> · Rei Musgo</div>
+        </article>
+        <article class="card reino-card reino-gelo">
+          <span class="reino-badge">Reino do Gelo</span>
+          <h3>Montanhas nevadas e fortes frios</h3>
+          <p>
+            Picos congelados onde mamutes, lince-das-neves e colossos de geada desafiam
+            quem ousa marchar além das muralhas.
+          </p>
+          <div class="meta-line">Capital: <strong>Cidade Pico</strong> · Rei Gelão</div>
+        </article>
+        <article class="card reino-card reino-deserto">
+          <span class="reino-badge">Reino do Deserto</span>
+          <h3>Dunas, templos e oásis dourados</h3>
+          <p>
+            Areias escaldantes cheias de escorpiões gigantes, múmias e sentinelas de pedra
+            protegendo tesouros esquecidos.
+          </p>
+          <div class="meta-line">Capital: <strong>Cidade Oásis</strong> · Rei Brasa</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Classes</span>
+        <h2>Monte seu estilo de combate</h2>
+        <p>
+          Três classes clássicas com duas especializações cada, procs visíveis em combate e árvore de
+          talentos completa para experimentar diferentes combinações.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Guerreiro</h3>
+          <div class="spec-pills">
+            <span class="pill">Tanque</span>
+            <span class="pill">Dano</span>
+          </div>
+          <ul class="skill-list">
+            <li>Investidas, salto esmagador e estandartes de guerra</li>
+            <li>Escudo, bastião e contra-ataque para segurar chefes</li>
+            <li>Chacina, execução e golpe giratório com armas pesadas</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Mago</h3>
+          <div class="spec-pills">
+            <span class="pill">Curandeiro</span>
+            <span class="pill">Dano</span>
+          </div>
+          <ul class="skill-list">
+            <li>Bola de fogo, relâmpago, nevasca e tempestades arcanas</li>
+            <li>Piscar, portal curto e prisão arcana para controle</li>
+            <li>Cura em área, purificar, barreira mágica e reviver aliado</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Arqueiro</h3>
+          <div class="spec-pills">
+            <span class="pill">Caçador</span>
+            <span class="pill">Domador</span>
+          </div>
+          <ul class="skill-list">
+            <li>Tiro certeiro, chuva de flechas e flechas elementais</li>
+            <li>Armadilhas, camuflagem e marca de caça para rastrear</li>
+            <li>Dome criaturas do mundo para lutar e proteger ao seu lado</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="conteudo">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Conteúdo &amp; Sistemas</span>
+        <h2>Sempre há algo grande para conquistar</h2>
+        <p>
+          Da exploração tranquila na ilha às batalhas em grupo por territórios e tesouros míticos.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="feat-icon">♛</div>
+          <h3>Invasões aos Reis</h3>
+          <p>
+            Atravesse a Área Comum, dispute os 3 fortes com outros reinos e invada a capital inimiga
+            para encarar o Rei e sua Guarda Real.
+          </p>
+        </article>
+        <article class="card">
+          <div class="feat-icon">✦</div>
+          <h3>14 Chefes Exóticos</h3>
+          <p>
+            Arenas com mecânicas próprias — como o Faraó Cinzento, o Imperador Escorpião e o Guardião
+            de Pedra — com saque garantido e disputa por dado.
+          </p>
+        </article>
+        <article class="card">
+          <div class="feat-icon">⚔</div>
+          <h3>Equipamentos 3D até Mítico</h3>
+          <p>
+            10 espaços de equipamento visíveis no personagem, 6 raridades, 11 sufixos, 4 prefixos,
+            durabilidade e lojas que acompanham seu nível.
+          </p>
+        </article>
+        <article class="card">
+          <div class="feat-icon">♞</div>
+          <h3>Montarias e Exploração</h3>
+          <p>
+            Viaje mais rápido com Mula, Cavalo e Corcel nas cores do seu reino, descobrindo marcos,
+            ruínas e variantes raras em cada zona.
+          </p>
+        </article>
+        <article class="card">
+          <div class="feat-icon">⚖</div>
+          <h3>Economia Viva</h3>
+          <p>
+            Casa de Leilões compartilhada, trocas diretas entre jogadores, poções, elixires e
+            recompensas de prestígio para quem alcança o topo.
+          </p>
+        </article>
+        <article class="card">
+          <div class="feat-icon">★</div>
+          <h3>Ranking e Conquistas</h3>
+          <p>
+            Placar semanal de contribuições e invasões, grupos de até vários aliados e conquistas
+            registradas direto na sua mochila.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="jogar" class="alt">
+    <div class="container">
+      <div class="download-panel">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <span class="section-tag">Comece Agora</span>
+          <h2>Pronto para entrar em Del Rei?</h2>
+          <p>Baixe o launcher oficial e comece a jogar em poucos instantes.</p>
+        </div>
+
+        <div class="steps-3">
+          <div class="step">
             <span class="step-num">1</span>
-            <div>
-              <h3>Baixe o launcher</h3>
-              <p>Clique em <strong>Baixar Launcher (Windows)</strong> acima para salvar <code>launcher.zip</code>.</p>
-            </div>
-          </li>
-          <li class="step">
+            <h3>Baixe o launcher</h3>
+            <p>Clique em <strong>Baixar Del Rei</strong> para baixar o executável leve (<code>DelReiLauncher.exe</code>).</p>
+          </div>
+          <div class="step">
             <span class="step-num">2</span>
-            <div>
-              <h3>Extraia numa pasta simples</h3>
-              <p>Extraia <strong>fora</strong> de <em>Program Files</em> e do <em>OneDrive</em> (ex.: <code>C:\Jogos\DelRei</code>).</p>
-            </div>
-          </li>
-          <li class="step">
+            <h3>Clique em Instalar</h3>
+            <p>O launcher baixa o jogo automaticamente e mostra as últimas novidades e correções.</p>
+          </div>
+          <div class="step">
             <span class="step-num">3</span>
-            <div>
-              <h3>Abra <code>Jogar-DelRei.bat</code></h3>
-              <p>Na primeira vez ele baixa o jogo completo; depois baixa apenas os pacotes que mudaram.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-num">4</span>
-            <div>
-              <h3>Precisou voltar uma versão?</h3>
-              <p>Execute <code>Jogar-DelRei.bat -Rollback</code> nesta pasta para retornar à versão anterior.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <h2>Última release</h2>
-        <div class="release-box">
-          <div class="release-head">
-            <div>
-              <div class="release-tag" id="rel-tag">v0.1.0-3</div>
-              <div class="release-meta" id="rel-meta">Build de teste · Windows 64-bit</div>
-            </div>
-            <a class="btn btn-secondary" id="rel-link" href="https://github.com/YuriBorrmann/delrei-site/releases/latest">
-              Abrir no GitHub
-            </a>
-          </div>
-          <pre class="release-notes" id="rel-notes">Build de teste atual com atualização incremental por packs (base, arte, áudio e dados) e handshake rígido de versão no servidor.
-
-Para jogar: baixe launcher.zip, extraia fora de Program Files e OneDrive, e abra Jogar-DelRei.bat.</pre>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="grid-2">
-          <div class="card">
-            <h3>Requisitos (Windows)</h3>
-            <ul class="req-list">
-              <li>Windows 10 ou 11 (64-bit)</li>
-              <li>Placa de vídeo compatível com Vulkan ou Direct3D 12</li>
-              <li>~500 MB livres em disco (com espaço para 1 versão de rollback)</li>
-              <li>Conexão estável com a internet</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Avisos da fase de teste</h3>
-            <ul class="req-list">
-              <li>Executável e launcher ainda não têm assinatura digital — o Windows SmartScreen pode exibir aviso.</li>
-              <li>Se o servidor recusar a conexão por versão antiga, feche o jogo e abra <code>Jogar-DelRei.bat</code> para atualizar.</li>
-              <li>Seus saves e configurações ficam preservados em <code>%APPDATA%\Godot\app_userdata\Del Rei</code>.</li>
-            </ul>
+            <h3>Clique em Jogar</h3>
+            <p>Crie sua conta na própria tela inicial, escolha sua classe e parta para a aventura!</p>
           </div>
         </div>
+
+        <div class="download-cta">
+          <div class="smartscreen-note">
+            <strong>Requisitos:</strong> Windows 10/11 · Placa de vídeo com Vulkan ou Direct3D 12 · ~500 MB livres · Internet.
+            Como o jogo ainda é independente e sem certificado pago, o Windows pode exibir um aviso na primeira abertura — basta clicar em <em>Mais informações → Executar assim mesmo</em>.
+          </div>
+          <a class="btn btn-primary" href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/DelReiLauncher.exe">
+            Baixar DelReiLauncher.exe
+          </a>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <section id="atualizacoes">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Notas de Patch</span>
+        <h2>Últimas atualizações</h2>
+        <p>Acompanhe o que chegou de novo, os ajustes de equilíbrio e as correções de cada versão.</p>
+      </div>
+      <div class="updates-list" id="updates-list">
+        <article class="update-card">
+          <div class="update-head">
+            <span class="update-title">Del Rei 0.1.0+4</span>
+            <span class="update-date">21/12/2026</span>
+          </div>
+          <pre class="update-body">• Novo DelReiLauncher.exe com visual do jogo, progresso em tempo real e últimas atualizações direto na tela inicial.
+• Procs de habilidades agora ficam visíveis acima da barra de ações com ícone, tecla e tempo restante.
+• Mochila agora exibe resumo de inimigos derrotados (monstros, líderes, chefes, exóticos e PvP) e aliados online.
+• Lojas com cartões visuais, comparação com o item equipado e confirmação antes da compra.
+• Árvore de habilidades mais clara com barrinhas de progresso e detalhes por nível.
+• Correção na exibição do buff do Elixir de Aço ao lado do minimapa e salvamento automático das configurações ao fechar.</pre>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <div class="container footer-inner">
-      <div>Del Rei · Acesso de testadores em desenvolvimento</div>
+      <div><strong>Del Rei</strong> · MMORPG independente brasileiro</div>
       <div class="footer-links">
-        <a href="https://github.com/YuriBorrmann/delrei-site/releases/latest">Releases</a>
-        <a href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/launcher.zip">launcher.zip</a>
-        <a href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/manifest.json">manifest.json</a>
+        <a href="#reinos">Os Reinos</a>
+        <a href="#classes">Classes</a>
+        <a href="#conteudo">Conteúdo</a>
+        <a href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/DelReiLauncher.exe">Baixar Launcher</a>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      var api = "https://api.github.com/repos/YuriBorrmann/delrei-site/releases/latest";
-      fetch(api, { headers: { "Accept": "application/vnd.github+json" } })
+      function limparNotas(texto) {
+        if (!texto) return "Melhorias e correções gerais.";
+        var linhas = texto.replace(/\r\n/g, "\n").split("\n");
+        var filtradas = [];
+        for (var i = 0; i < linhas.length; i++) {
+          var l = linhas[i].trim();
+          if (!l) {
+            if (filtradas.length > 0 && filtradas[filtradas.length - 1] !== "") {
+              filtradas.push("");
+            }
+            continue;
+          }
+          if (/^Aviso:\s*build publicada em modo/i.test(l)) continue;
+          if (/^Para jogar:\s*baixe/i.test(l)) continue;
+          if (/^Build de teste/i.test(l)) continue;
+          filtradas.push(l.replace(/`/g, "").replace(/\*\*/g, ""));
+        }
+        var out = filtradas.join("\n").trim();
+        return out || "Melhorias de estabilidade, equilíbrio e correções gerais.";
+      }
+
+      fetch("https://api.github.com/repos/YuriBorrmann/delrei-site/releases?per_page=5", {
+        headers: { "Accept": "application/vnd.github+json" }
+      })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (rel) {
-          if (!rel || !rel.tag_name) return;
-          var tagEl = document.getElementById("rel-tag");
-          var metaEl = document.getElementById("rel-meta");
-          var linkEl = document.getElementById("rel-link");
-          var notesEl = document.getElementById("rel-notes");
-          tagEl.textContent = rel.name || rel.tag_name;
-          if (rel.published_at) {
-            var d = new Date(rel.published_at);
-            metaEl.textContent = "Tag " + rel.tag_name + " · Publicada em " + d.toLocaleDateString("pt-BR");
+        .then(function (releases) {
+          if (!releases || !releases.length) return;
+          var validas = [];
+          for (var i = 0; i < releases.length; i++) {
+            if (releases[i] && !releases[i].draft) validas.push(releases[i]);
           }
-          if (rel.html_url) {
-            linkEl.href = rel.html_url;
-          }
-          if (rel.body && rel.body.trim()) {
-            notesEl.textContent = rel.body.trim();
+          if (!validas.length) return;
+
+          var container = document.getElementById("updates-list");
+          container.innerHTML = "";
+          var limite = Math.min(validas.length, 4);
+          for (var j = 0; j < limite; j++) {
+            var rel = validas[j];
+            var card = document.createElement("article");
+            card.className = "update-card";
+
+            var head = document.createElement("div");
+            head.className = "update-head";
+
+            var title = document.createElement("span");
+            title.className = "update-title";
+            title.textContent = rel.name || rel.tag_name;
+
+            var date = document.createElement("span");
+            date.className = "update-date";
+            if (rel.published_at) {
+              date.textContent = new Date(rel.published_at).toLocaleDateString("pt-BR");
+            }
+
+            var body = document.createElement("pre");
+            body.className = "update-body";
+            body.textContent = limparNotas(rel.body);
+
+            head.appendChild(title);
+            head.appendChild(date);
+            card.appendChild(head);
+            card.appendChild(body);
+            container.appendChild(card);
           }
         })
         .catch(function () {
-          /* Mantem o fallback estatico caso offline ou sem cota da API */
+          /* Mantem o card estatico se offline */
         });
     })();
   </script>
