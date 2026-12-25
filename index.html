@@ -126,8 +126,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(90deg, rgba(12, 17, 18, 0.92) 0%, rgba(12, 17, 18, 0.72) 52%, rgba(12, 17, 18, 0.35) 100%),
-        linear-gradient(180deg, rgba(12, 17, 18, 0.35) 0%, rgba(12, 17, 18, 0.15) 55%, rgba(12, 17, 18, 1) 100%),
+        linear-gradient(90deg, rgba(12, 17, 18, 0.86) 0%, rgba(12, 17, 18, 0.62) 38%, rgba(12, 17, 18, 0.08) 60%, rgba(12, 17, 18, 0) 100%),
+        linear-gradient(180deg, rgba(12, 17, 18, 0.30) 0%, rgba(12, 17, 18, 0) 25%, rgba(12, 17, 18, 0) 78%, rgba(12, 17, 18, 1) 100%),
         url("assets/entrada-ilha.png");
       background-size: cover;
       background-position: center 44%;
@@ -136,8 +136,8 @@
     .hero-inner {
       position: relative;
       z-index: 1;
-      padding: 72px 0 88px;
-      max-width: 680px;
+      padding: 72px 24px 88px;
+      max-width: 1120px;
     }
 
     .eyebrow {
@@ -565,6 +565,11 @@
       gap: 18px;
     }
 
+    /* Janela estreita: o texto quebra antes de chegar no fantasma */
+    @media (max-width: 1180px) {
+      .hero-lead, .hero-meta { max-width: 46vw; }
+    }
+
     @media (max-width: 960px) {
       .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .grid-3, .steps-3 { grid-template-columns: 1fr; }
@@ -575,6 +580,16 @@
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2 { grid-template-columns: 1fr; }
       .download-panel { padding: 28px 20px; }
+      /* Celular: arte própria no topo e texto embaixo dela */
+      .hero-inner { padding: 360px 20px 72px; }
+      .hero-lead, .hero-meta { max-width: none; }
+      .eyebrow { font-size: 0.72rem; white-space: nowrap; }
+      .hero-bg {
+        background-image:
+          linear-gradient(180deg, rgba(12, 17, 18, 0.15) 0%, rgba(12, 17, 18, 0) 30%, rgba(12, 17, 18, 0.80) 46%, rgba(12, 17, 18, 0.92) 100%),
+          url("assets/entrada-celular.jpg");
+        background-position: 38% top;
+      }
     }
   </style>
 </head>
