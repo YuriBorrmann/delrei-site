@@ -919,7 +919,30 @@
         return out || "Melhorias de estabilidade, equilíbrio e correções gerais.";
       }
 
-      fetch("https://api.github.com/repos/YuriBorrmann/delrei-site/releases?per_page=5", {
+      function extrairPartesVersao(v) {
+        if (!v) return [];
+        var s = String(v).trim().replace(/^v/i, "");
+        var tokens = s.split(/[.\-+]+/);
+        var out = [];
+        for (var i = 0; i < tokens.length; i++) {
+          if (/^\d+$/.test(tokens[i])) out.push(parseInt(tokens[i], 10));
+        }
+        return out;
+      }
+
+      function compararVersoes(a, b) {
+        var pa = extrairPartesVersao(a);
+        var pb = extrairPartesVersao(b);
+        var max = Math.max(pa.length, pb.length);
+        for (var i = 0; i < max; i++) {
+          var va = i < pa.length ? pa[i] : 0;
+          var vb = i < pb.length ? pb[i] : 0;
+          if (va !== vb) return va - vb;
+        }
+        return String(a || "").localeCompare(String(b || ""));
+      }
+
+      fetch("https://api.github.com/repos/YuriBorrmann/delrei-site/releases?per_page=30", {
         headers: { "Accept": "application/vnd.github+json" }
       })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -930,6 +953,13 @@
             if (releases[i] && !releases[i].draft) validas.push(releases[i]);
           }
           if (!validas.length) return;
+          validas.sort(function (x, y) {
+            var cmp = compararVersoes(y.tag_name, x.tag_name);
+            if (cmp !== 0) return cmp;
+            var dx = x.published_at ? new Date(x.published_at).getTime() : 0;
+            var dy = y.published_at ? new Date(y.published_at).getTime() : 0;
+            return dy - dx;
+          });
 
           var container = document.getElementById("updates-list");
           container.innerHTML = "";
