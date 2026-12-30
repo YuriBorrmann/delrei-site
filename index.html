@@ -1039,16 +1039,13 @@
             app_version: "web",
             props: props || {}
           });
-          if (navigator.sendBeacon) {
-            var blob = new Blob([body], { type: "application/json" });
-            if (navigator.sendBeacon(ENDPOINT, blob)) return;
-          }
           fetch(ENDPOINT, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
             body: body,
             keepalive: true,
-            mode: "cors"
+            mode: "cors",
+            credentials: "omit"
           }).catch(function () {});
         } catch (e) {}
       }
