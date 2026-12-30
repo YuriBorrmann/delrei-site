@@ -4,32 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Del Rei — Três Reinos. Uma Coroa.</title>
-  <meta name="description" content="Del Rei é um MMORPG brasileiro de aventura e PvP entre três reinos: Floresta, Gelo e Deserto.">
+  <meta name="description" content="Del Rei é um MMORPG brasileiro de aventura e PvP entre três reinos: Floresta, Gelo e Deserto. 142 habilidades, 215+ criaturas, 14 chefes exóticos e 304 missões.">
   <link rel="icon" type="image/png" href="assets/icone.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090d10;
-      --surface: rgba(11, 15, 20, 0.64);
-      --surface-strong: rgba(11, 15, 20, 0.80);
-      --surface-hover: rgba(18, 24, 32, 0.82);
-      --border: rgba(255, 255, 255, 0.13);
-      --border-hover: rgba(255, 255, 255, 0.28);
-      --text: #f5f7fa;
-      --muted: rgba(232, 238, 245, 0.76);
-      --subtle: rgba(232, 238, 245, 0.54);
-      --accent: #ffffff;
-      --accent-text: #0b0f13;
-      --live: #4ade80;
-      --scroll-dim: 0;
-      --scroll-blur: 0px;
-      --radius: 18px;
-      --radius-sm: 12px;
-      --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --bg: #0c1112;
+      --bg-alt: #11181a;
+      --panel: #151e20;
+      --panel-hi: #1b2628;
+      --border: #5c5442;
+      --border-soft: rgba(92, 84, 66, 0.45);
+      --text: #f3ead6;
+      --muted: #b4c2bc;
+      --gold: #ffd46e;
+      --gold-2: #e2aa3b;
+      --floresta: #7ec262;
+      --gelo: #78c1ef;
+      --deserto: #eba654;
     }
 
     * { box-sizing: border-box; }
@@ -37,97 +29,24 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-body);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    a {
-      color: var(--text);
-      text-decoration: none;
-    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.9em;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #f5f7fa;
-    }
-
-    /* Full-page fixed gameplay background */
-    .bg-media {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      background: var(--bg);
-    }
-
-    .bg-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: blur(var(--scroll-blur)) saturate(1.04) contrast(1.03);
-      transform: scale(1.02);
-      transition: filter 0.18s linear;
-      will-change: filter;
-    }
-
-    body.cinema-mode .bg-video {
-      filter: none;
-      transform: none;
-    }
-
-    .bg-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(6, 9, 13, 0.78) 0%, rgba(6, 9, 13, 0.44) 44%, rgba(6, 9, 13, 0.10) 76%, rgba(6, 9, 13, 0.22) 100%),
-        linear-gradient(180deg, rgba(6, 9, 13, 0.42) 0%, rgba(6, 9, 13, 0.06) 24%, rgba(6, 9, 13, 0.18) 76%, rgba(6, 9, 13, 0.62) 100%);
-      transition: opacity 0.35s ease;
-    }
-
-    .bg-scrim::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: #06090d;
-      opacity: var(--scroll-dim);
-      transition: opacity 0.12s linear;
-    }
-
-    body.cinema-mode .bg-scrim {
-      opacity: 0;
-    }
-
-    /* Cinema mode hides UI smoothly */
-    .topbar,
-    main,
-    footer {
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    body.cinema-mode .topbar {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-12px);
-    }
-
-    body.cinema-mode main,
-    body.cinema-mode footer {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(12, 17, 18, 0.72);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
     }
 
     .container {
@@ -137,43 +56,48 @@
       padding: 0 24px;
     }
 
-    /* Glass utility */
-    .glass {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    /* Fixed gameplay video (visible below Hero) */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: var(--bg);
+      pointer-events: none;
     }
 
-    .glass-strong {
-      background: var(--surface-strong);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
 
-    /* Topbar */
+    .bg-video-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 15, 16, 0.44);
+    }
+
+    /* Top bar */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 30;
-      background: rgba(9, 13, 16, 0.42);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 20;
+      background: rgba(12, 17, 18, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      height: 66px;
       gap: 16px;
     }
 
@@ -181,371 +105,307 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--text);
-      font-family: var(--font-display);
+      color: var(--gold);
       font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
+      font-size: 1.18rem;
+      letter-spacing: 0.06em;
       text-decoration: none;
     }
 
     .logo img {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--border);
     }
 
     .nav {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 0.92rem;
+      gap: 22px;
+      font-size: 0.94rem;
     }
 
     .nav a {
-      color: var(--muted);
+      color: var(--text);
+      opacity: 0.9;
+      text-decoration: none;
       font-weight: 500;
-      transition: color 0.15s ease;
     }
 
-    .nav a:hover {
-      color: var(--text);
-    }
+    .nav a:hover { color: var(--gold); opacity: 1; }
 
     .btn-nav {
       padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-text) !important;
-      font-weight: 600 !important;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffe08a 0%, #d8a336 100%);
+      color: #16130b !important;
+      font-weight: 700 !important;
+      opacity: 1 !important;
     }
 
-    .btn-nav:hover {
-      transform: translateY(-1px);
-      opacity: 0.92;
-    }
-
-    /* Hero */
+    /* Hero (opaque above the fixed video) */
     .hero {
       position: relative;
-      min-height: 100svh;
-      padding: 112px 0 44px;
+      z-index: 2;
+      background-color: var(--bg);
+      min-height: 640px;
+      padding: 66px 0 0;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(12, 17, 18, 0.86) 0%, rgba(12, 17, 18, 0.62) 38%, rgba(12, 17, 18, 0.08) 60%, rgba(12, 17, 18, 0) 100%),
+        linear-gradient(180deg, rgba(12, 17, 18, 0.30) 0%, rgba(12, 17, 18, 0) 25%, rgba(12, 17, 18, 0) 78%, rgba(12, 17, 18, 1) 100%),
+        url("assets/entrada-ilha.png");
+      background-size: cover;
+      background-position: center 44%;
     }
 
     .hero-inner {
-      width: 100%;
+      position: relative;
+      z-index: 1;
+      padding: 72px 24px 88px;
+      max-width: 1120px;
     }
 
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .pill {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(11, 15, 20, 0.56);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text);
+      border: 1px solid rgba(255, 212, 110, 0.5);
+      background: rgba(255, 212, 110, 0.12);
+      color: var(--gold);
       font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--live);
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
-      flex-shrink: 0;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
     }
 
     h1 {
-      margin: 0 0 18px;
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 7vw, 5.2rem);
-      font-weight: 800;
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.45);
+      margin: 0 0 16px;
+      font-size: clamp(2.8rem, 6.2vw, 4.7rem);
+      line-height: 1.04;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.55);
     }
 
-    h1 span {
-      color: rgba(255, 255, 255, 0.82);
-    }
+    h1 span { color: var(--gold); }
 
     .hero-lead {
-      margin: 0 0 34px;
-      max-width: 540px;
-      font-size: clamp(1.04rem, 1.8vw, 1.24rem);
-      line-height: 1.55;
-      color: rgba(240, 244, 248, 0.90);
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+      margin: 0 0 32px;
+      font-size: clamp(1.08rem, 2.2vw, 1.32rem);
+      color: #e4dcc8;
+      max-width: 590px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
 
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 14px 26px;
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 10px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-    }
+    .btn:hover { transform: translateY(-2px); }
 
     .btn-primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, #ffe291 0%, #d8a234 100%);
+      color: #16130b;
+      border: 1px solid #fae08e;
+      box-shadow: 0 12px 30px rgba(216, 162, 52, 0.32);
     }
 
     .btn-primary:hover {
-      background: #e9eef3;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44);
+      box-shadow: 0 16px 36px rgba(216, 162, 52, 0.44);
     }
 
     .btn-secondary {
-      background: rgba(11, 15, 20, 0.58);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(21, 30, 32, 0.82);
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.22);
+      border: 1px solid var(--border);
     }
 
     .btn-secondary:hover {
-      background: rgba(20, 27, 36, 0.78);
-      border-color: rgba(255, 255, 255, 0.38);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .hero-meta {
-      margin: 18px 0 0;
-      font-size: 0.88rem;
-      color: rgba(232, 238, 245, 0.78);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
-    .scroll-cue {
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.68);
-      transition: color 0.15s ease;
+    /* Below Hero wrapper (reveals the fixed gameplay video) */
+    .below-hero {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, #0c1112 0%, rgba(12, 17, 18, 0.25) 110px, rgba(12, 17, 18, 0) 220px);
+      padding-top: 44px;
     }
 
-    .scroll-cue:hover {
-      color: #ffffff;
+    section {
+      padding: 44px 0;
     }
 
-    /* Main content sections */
-    .section {
-      padding: 40px 0;
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 32px;
     }
 
     .section-tag {
-      display: inline-block;
-      margin-bottom: 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.09em;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
       text-transform: uppercase;
-      color: var(--subtle);
+      letter-spacing: 0.09em;
+      margin-bottom: 8px;
+      display: block;
     }
 
     h2 {
       margin: 0 0 12px;
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-      font-weight: 700;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
       line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: #ffffff;
+      color: var(--text);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }
 
-    .lead-sm {
+    .section-head p {
       margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.65;
+      color: #dce4de;
+      font-size: 1.02rem;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
     }
 
-    /* Unified info + gallery */
-    .info-grid {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
-      margin-bottom: 20px;
     }
 
-    .info-card {
-      padding: 32px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+    .card {
+      background: rgba(18, 25, 27, 0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 30px 28px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .info-card:hover {
-      border-color: var(--border-hover);
+    .card:hover {
       transform: translateY(-2px);
+      border-color: var(--border);
+    }
+
+    .card h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2rem);
+      text-shadow: none;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
     .chip {
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: rgba(245, 247, 250, 0.88);
       font-size: 0.8rem;
-      font-weight: 500;
+      font-weight: 600;
+      background: rgba(255, 212, 110, 0.10);
+      border: 1px solid rgba(255, 212, 110, 0.28);
+      color: var(--gold);
     }
 
-    /* Gallery strip */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .shot-card {
-      position: relative;
-      padding: 0;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      background: rgba(11, 15, 20, 0.72);
-      aspect-ratio: 16 / 9;
-      cursor: pointer;
-      display: block;
-      width: 100%;
-      text-align: left;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .shot-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
-      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.42);
-    }
-
-    .shot-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .shot-card:hover img {
-      transform: scale(1.04);
-    }
-
-    .shot-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 28px 16px 14px;
-      background: linear-gradient(180deg, rgba(6, 9, 13, 0) 0%, rgba(6, 9, 13, 0.84) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #ffffff;
-    }
-
-    .shot-caption svg {
-      opacity: 0.72;
-      flex-shrink: 0;
-    }
-
-    /* Download panel */
+    /* Download / Steps */
     .download-panel {
+      background:
+        linear-gradient(135deg, rgba(255, 212, 110, 0.10) 0%, rgba(18, 26, 28, 0.84) 55%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 40px 36px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
     }
 
-    .panel-head {
-      max-width: 620px;
-      margin-bottom: 28px;
+    .download-panel .section-head {
+      margin-bottom: 12px;
     }
 
     .steps-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 18px;
+      margin: 28px 0 30px;
     }
 
     .step {
-      padding: 22px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(12, 17, 18, 0.62);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 20px;
     }
 
     .step-num {
-      display: inline-block;
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--subtle);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #16130b;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       margin-bottom: 10px;
     }
 
     .step h3 {
       margin: 0 0 6px;
-      font-family: var(--font-display);
-      font-size: 1.06rem;
-      font-weight: 600;
-      color: #ffffff;
+      font-size: 1.05rem;
+      color: var(--text);
     }
 
     .step p {
       margin: 0;
-      font-size: 0.91rem;
       color: var(--muted);
+      font-size: 0.92rem;
     }
 
     .download-cta {
@@ -553,109 +413,73 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      gap: 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
     }
 
-    .req-note {
-      max-width: 580px;
-      font-size: 0.85rem;
-      line-height: 1.6;
+    .smartscreen-note {
+      font-size: 0.86rem;
       color: var(--muted);
+      max-width: 560px;
     }
 
-    .req-note strong {
-      color: var(--text);
+    /* Updates (stacked list with scroll) */
+    .updates-list {
+      display: grid;
+      gap: 16px;
+      max-width: 860px;
+      margin: 0 auto;
     }
 
-    /* Updates with tabs */
-    .updates-panel {
-      padding: 36px;
-    }
-
-    .updates-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--muted);
-      font-family: var(--font-body);
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.10);
-      color: var(--text);
-    }
-
-    .tab-btn[aria-selected="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-text);
-      font-weight: 600;
-    }
-
-    .update-view {
-      padding: 24px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+    .update-card {
+      background: rgba(18, 25, 27, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
     .update-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
       justify-content: space-between;
+      align-items: baseline;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .update-title {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--gold);
     }
 
     .update-date {
-      font-size: 0.84rem;
-      color: var(--subtle);
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
     .update-body {
       margin: 0;
       white-space: pre-wrap;
-      font-family: var(--font-body);
-      font-size: 0.94rem;
-      line-height: 1.7;
-      color: rgba(240, 244, 248, 0.90);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      opacity: 0.94;
     }
 
-    /* Footer */
     footer {
-      padding: 40px 0 88px;
-      font-size: 0.88rem;
-      color: var(--subtle);
+      margin-top: 40px;
+      background: rgba(12, 17, 18, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      padding: 32px 0 44px;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
     .footer-inner {
@@ -663,185 +487,78 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 20px 26px;
-    }
-
-    .footer-inner strong {
-      color: var(--text);
-      font-weight: 600;
+      gap: 14px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 18px;
     }
 
-    .footer-links a {
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-
-    .footer-links a:hover {
-      color: #ffffff;
-    }
-
-    /* Floating video controls */
-    .video-controls {
+    /* Subtle video pause button */
+    .video-ctrl {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(11, 15, 20, 0.68);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .ctrl-btn {
+      right: 18px;
+      bottom: 18px;
+      z-index: 25;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
+      gap: 7px;
+      padding: 8px 13px;
       border-radius: 999px;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .ctrl-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* Lightbox modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: rgba(4, 6, 9, 0.86);
+      border: 1px solid var(--border);
+      background: rgba(12, 17, 18, 0.82);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-inner {
-      position: relative;
-      max-width: min(1040px, 100%);
-      width: 100%;
-    }
-
-    .lightbox-img {
-      width: 100%;
-      max-height: 82vh;
-      object-fit: contain;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      display: block;
-      background: #090d10;
-    }
-
-    .lightbox-cap {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: -44px;
-      right: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(11, 15, 20, 0.85);
-      color: #ffffff;
-      font-size: 1.2rem;
-      line-height: 1;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .lightbox-close:hover {
-      background: rgba(255, 255, 255, 0.16);
+    .video-ctrl:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .info-grid,
-      .gallery-grid,
-      .steps-3 {
-        grid-template-columns: 1fr;
-      }
+    /* Janela estreita: o texto quebra antes de chegar no fantasma */
+    @media (max-width: 1180px) {
+      .hero-lead, .hero-meta { max-width: 46vw; }
+    }
 
-      .download-panel,
-      .updates-panel {
-        padding: 28px 22px;
-      }
+    @media (max-width: 960px) {
+      .steps-3 { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
-      .nav a:not(.btn-nav) {
-        display: none;
+      .nav a:not(.btn-nav) { display: none; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 24px 20px; }
+      .download-panel { padding: 28px 20px; }
+      .hero-inner { padding: 360px 20px 72px; }
+      .hero-lead, .hero-meta { max-width: none; }
+      .eyebrow { font-size: 0.72rem; white-space: nowrap; }
+      .hero-bg {
+        background-image:
+          linear-gradient(180deg, rgba(12, 17, 18, 0.15) 0%, rgba(12, 17, 18, 0) 30%, rgba(12, 17, 18, 0.80) 46%, rgba(12, 17, 18, 0.92) 100%),
+          url("assets/entrada-celular.jpg");
+        background-position: 38% top;
       }
-
-      .hero {
-        padding: 96px 0 64px;
-      }
-
-      .info-card {
-        padding: 24px 20px;
-      }
-
-      .scroll-cue {
-        display: none;
-      }
-
-      .video-controls {
-        right: 12px;
-        bottom: 12px;
-      }
-
-      .ctrl-label {
-        display: none;
-      }
-
-      .ctrl-btn {
-        padding: 8px;
-      }
+      .video-ctrl span { display: none; }
+      .video-ctrl { padding: 9px; right: 12px; bottom: 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-media" aria-hidden="true">
+  <div class="bg-video-wrap" aria-hidden="true">
     <video id="bg-video" class="bg-video" autoplay muted loop playsinline preload="auto" poster="assets/gameplay-poster.jpg">
       <source src="assets/gameplay-bg.mp4" type="video/mp4">
     </video>
+    <div class="bg-video-scrim"></div>
   </div>
-  <div class="bg-scrim" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="container topbar-inner">
@@ -850,61 +567,44 @@
         <span>DEL REI</span>
       </a>
       <nav class="nav">
-        <a href="#reinos">O Mundo</a>
+        <a href="#reinos">Os Reinos</a>
         <a href="#classes">Classes</a>
         <a href="#atualizacoes">Atualizações</a>
-        <a class="btn-nav" href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/DelReiLauncher.exe">Baixar</a>
+        <a class="btn-nav" href="#jogar">Jogar agora</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-pills">
-          <span class="pill">MMORPG Brasileiro · Em desenvolvimento</span>
-          <span class="pill" id="version-pill">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span id="version-text">v0.1.1.15</span>
-          </span>
-        </div>
-
-        <h1>Três Reinos.<br><span>Uma Coroa.</span></h1>
-        <p class="hero-lead">
-          Explore três continentes, enfrente chefes, crie uma build única e lute pelo domínio da Área Comum.
-        </p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/DelReiLauncher.exe">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            Baixar Del Rei
-          </a>
-          <a class="btn btn-secondary" href="#atualizacoes">Ver atualizações</a>
-        </div>
-
-        <p class="hero-meta">Disponível para Windows</p>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="eyebrow">MMORPG Brasileiro · Em desenvolvimento</div>
+      <h1>Três Reinos.<br><span>Uma Coroa.</span></h1>
+      <p class="hero-lead">
+        Explore três continentes, enfrente chefes, crie uma build única e lute pelo domínio da Área Comum.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/DelReiLauncher.exe">
+          Baixar Del Rei
+        </a>
+        <a class="btn btn-secondary" href="#atualizacoes">
+          Ver atualizações
+        </a>
       </div>
+      <p class="hero-meta">Disponível para Windows</p>
+    </div>
+  </section>
 
-      <a class="scroll-cue" href="#reinos" aria-label="Role para explorar">
-        <span>Role para explorar</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
-      </a>
-    </section>
-
-    <section class="section">
+  <div class="below-hero">
+    <section id="sobre">
       <div class="container">
-        <div class="info-grid">
-          <article class="glass info-card" id="reinos">
+        <div class="grid-2">
+          <article class="card" id="reinos">
             <span class="section-tag">O Mundo</span>
             <h2>Escolha seu reino</h2>
-            <p class="lead-sm">
-              Você começa na Ilha Inicial. Ao alcançar o nível 20, escolha um dos três reinos e dispute fortes, rotas e a Área Comum.
+            <p>
+              Você começa na Ilha Inicial. Ao alcançar o nível 20, escolha um dos três reinos
+              e dispute fortes, rotas e a Área Comum.
             </p>
             <div class="chips">
               <span class="chip">Ilha Inicial</span>
@@ -914,11 +614,12 @@
             </div>
           </article>
 
-          <article class="glass info-card" id="classes">
+          <article class="card" id="classes">
             <span class="section-tag">Classes</span>
             <h2>Monte seu estilo de combate</h2>
-            <p class="lead-sm">
-              Três classes com duas especializações cada e uma árvore de talentos completa para experimentar diferentes combinações.
+            <p>
+              Três classes com duas especializações cada e uma árvore de talentos completa para
+              experimentar diferentes combinações.
             </p>
             <div class="chips">
               <span class="chip">Guerreiro</span>
@@ -928,88 +629,42 @@
             </div>
           </article>
         </div>
-
-        <div class="gallery-grid" aria-label="Capturas reais de gameplay">
-          <button class="shot-card" type="button" data-shot-src="assets/shot-combate.jpg" data-shot-caption="Combate dinâmico">
-            <img src="assets/shot-combate.jpg" alt="Combate dinâmico contra Tatuzinho na Ilha Inicial" loading="lazy">
-            <span class="shot-caption">
-              <span>Combate dinâmico</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 3 21 3 21 9"/>
-                <polyline points="9 21 3 21 3 15"/>
-                <line x1="21" y1="3" x2="14" y2="10"/>
-                <line x1="3" y1="21" x2="10" y2="14"/>
-              </svg>
-            </span>
-          </button>
-
-          <button class="shot-card" type="button" data-shot-src="assets/shot-esquiva.jpg" data-shot-caption="Esquiva e habilidades">
-            <img src="assets/shot-esquiva.jpg" alt="Esquiva com fumaça e cenário da costa" loading="lazy">
-            <span class="shot-caption">
-              <span>Esquiva e habilidades</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 3 21 3 21 9"/>
-                <polyline points="9 21 3 21 3 15"/>
-                <line x1="21" y1="3" x2="14" y2="10"/>
-                <line x1="3" y1="21" x2="10" y2="14"/>
-              </svg>
-            </span>
-          </button>
-
-          <button class="shot-card" type="button" data-shot-src="assets/shot-exploracao.jpg" data-shot-caption="Exploração na Ilha Inicial">
-            <img src="assets/shot-exploracao.jpg" alt="Exploração na Ilha Inicial com arqueiro" loading="lazy">
-            <span class="shot-caption">
-              <span>Exploração na Ilha Inicial</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 3 21 3 21 9"/>
-                <polyline points="9 21 3 21 3 15"/>
-                <line x1="21" y1="3" x2="14" y2="10"/>
-                <line x1="3" y1="21" x2="10" y2="14"/>
-              </svg>
-            </span>
-          </button>
-        </div>
       </div>
     </section>
 
-    <section class="section" id="jogar">
+    <section id="jogar">
       <div class="container">
-        <div class="glass-strong download-panel">
-          <div class="panel-head">
+        <div class="download-panel">
+          <div class="section-head">
             <span class="section-tag">Comece Agora</span>
             <h2>Pronto para entrar em Del Rei?</h2>
-            <p class="lead-sm">Baixe o launcher oficial e comece a jogar em poucos instantes.</p>
+            <p>Baixe o launcher oficial e comece a jogar em poucos instantes.</p>
           </div>
 
           <div class="steps-3">
             <div class="step">
-              <span class="step-num">01</span>
+              <span class="step-num">1</span>
               <h3>Baixe o launcher</h3>
               <p>Clique em <strong>Baixar Del Rei</strong> para baixar o executável (<code>DelReiLauncher.exe</code>).</p>
             </div>
             <div class="step">
-              <span class="step-num">02</span>
+              <span class="step-num">2</span>
               <h3>Clique em Instalar</h3>
               <p>O launcher baixa o jogo automaticamente e mostra as últimas novidades e correções.</p>
             </div>
             <div class="step">
-              <span class="step-num">03</span>
+              <span class="step-num">3</span>
               <h3>Clique em Jogar</h3>
-              <p>Crie sua conta na própria tela inicial, escolha sua classe e parta para a aventura.</p>
+              <p>Crie sua conta na própria tela inicial, escolha sua classe e parta para a aventura!</p>
             </div>
           </div>
 
           <div class="download-cta">
-            <div class="req-note">
+            <div class="smartscreen-note">
               <strong>Requisitos:</strong> Windows 10/11 · Placa de vídeo com Vulkan ou Direct3D 12 · ~500 MB livres · Internet.
               Como o jogo ainda é independente e sem certificado pago, o Windows pode exibir um aviso na primeira abertura — basta clicar em <em>Mais informações → Executar assim mesmo</em>.
             </div>
             <a class="btn btn-primary" href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/DelReiLauncher.exe">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
               Baixar Del Rei
             </a>
           </div>
@@ -1017,37 +672,29 @@
       </div>
     </section>
 
-    <section class="section" id="atualizacoes">
+    <section id="atualizacoes">
       <div class="container">
-        <div class="glass-strong updates-panel">
-          <div class="updates-top">
-            <div>
-              <span class="section-tag">Notas de Patch</span>
-              <h2 style="margin-bottom: 6px;">Últimas atualizações</h2>
-              <p class="lead-sm">Acompanhe o que chegou de novo, os ajustes de equilíbrio e as correções de cada versão.</p>
-            </div>
-            <div class="tabs" id="updates-tabs" role="tablist" aria-label="Versões recentes">
-              <button class="tab-btn" type="button" role="tab" aria-selected="true">0.1.1.15</button>
-            </div>
-          </div>
-
-          <div class="update-view" id="update-view" role="tabpanel">
+        <div class="section-head">
+          <span class="section-tag">Notas de Patch</span>
+          <h2>Últimas atualizações</h2>
+          <p>Acompanhe o que chegou de novo, os ajustes de equilíbrio e as correções de cada versão.</p>
+        </div>
+        <div class="updates-list" id="updates-list">
+          <article class="update-card">
             <div class="update-head">
-              <span class="update-title" id="update-title">Del Rei 0.1.1.15</span>
-              <span class="update-date" id="update-date">30/12/2026</span>
+              <span class="update-title">Del Rei 0.1.1.15</span>
+              <span class="update-date">30/12/2026</span>
             </div>
-            <pre class="update-body" id="update-body">• Novo sistema de contas com confirmação por e-mail via HTTPS (auth.delrei.app.br).
+            <pre class="update-body">• Novo sistema de contas com confirmação por e-mail via HTTPS (auth.delrei.app.br).
 • Launcher v9 com link oficial atualizado para delrei.app.br.
 • Melhorias de diagnóstico e rastreio de erros no launcher, login e criação de personagem.</pre>
-          </div>
+          </article>
         </div>
       </div>
     </section>
-  </main>
 
-  <footer>
-    <div class="container">
-      <div class="glass footer-inner">
+    <footer>
+      <div class="container footer-inner">
         <div><strong>Del Rei</strong> · MMORPG independente brasileiro</div>
         <div class="footer-links">
           <a href="#reinos">O Mundo</a>
@@ -1056,38 +703,122 @@
           <a href="https://github.com/YuriBorrmann/delrei-site/releases/latest/download/DelReiLauncher.exe">Baixar Del Rei</a>
         </div>
       </div>
-    </div>
-  </footer>
-
-  <div class="video-controls" aria-label="Controles do vídeo de fundo">
-    <button class="ctrl-btn" id="btn-toggle-play" type="button" aria-label="Pausar vídeo de fundo" title="Pausar vídeo">
-      <svg id="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <rect x="6" y="4" width="4" height="16" rx="1"/>
-        <rect x="14" y="4" width="4" height="16" rx="1"/>
-      </svg>
-      <svg id="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
-        <polygon points="6 4 20 12 6 20 6 4"/>
-      </svg>
-      <span class="ctrl-label" id="label-play">Pausar</span>
-    </button>
-    <button class="ctrl-btn" id="btn-toggle-cinema" type="button" aria-label="Mostrar apenas gameplay" title="Só gameplay">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-        <circle cx="12" cy="12" r="3"/>
-      </svg>
-      <span class="ctrl-label" id="label-cinema">Só gameplay</span>
-    </button>
+    </footer>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Captura de tela ampliada">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Fechar">×</button>
-      <img class="lightbox-img" id="lightbox-img" src="" alt="">
-      <div class="lightbox-cap" id="lightbox-cap"></div>
-    </div>
-  </div>
+  <button class="video-ctrl" id="btn-toggle-video" type="button" aria-label="Pausar vídeo de fundo" title="Pausar vídeo">
+    <svg id="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="4" width="4" height="16" rx="1"/>
+      <rect x="14" y="4" width="4" height="16" rx="1"/>
+    </svg>
+    <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
+      <polygon points="6 4 20 12 6 20 6 4"/>
+    </svg>
+    <span id="label-video">Pausar</span>
+  </button>
 
   <script>
+    (function () {
+      function limparNotas(texto) {
+        if (!texto) return "Melhorias e correções gerais.";
+        var linhas = texto.replace(/\r\n/g, "\n").split("\n");
+        var filtradas = [];
+        for (var i = 0; i < linhas.length; i++) {
+          var l = linhas[i].trim();
+          if (!l) {
+            if (filtradas.length > 0 && filtradas[filtradas.length - 1] !== "") {
+              filtradas.push("");
+            }
+            continue;
+          }
+          if (/^Aviso:\s*build publicada em modo/i.test(l)) continue;
+          if (/^Para jogar:\s*baixe/i.test(l)) continue;
+          if (/^Build de teste/i.test(l)) continue;
+          filtradas.push(l.replace(/`/g, "").replace(/\*\*/g, ""));
+        }
+        var out = filtradas.join("\n").trim();
+        return out || "Melhorias de estabilidade, equilíbrio e correções gerais.";
+      }
+
+      function extrairPartesVersao(v) {
+        if (!v) return [];
+        var s = String(v).trim().replace(/^v/i, "");
+        var tokens = s.split(/[.\-+]+/);
+        var out = [];
+        for (var i = 0; i < tokens.length; i++) {
+          if (/^\d+$/.test(tokens[i])) out.push(parseInt(tokens[i], 10));
+        }
+        return out;
+      }
+
+      function compararVersoes(a, b) {
+        var pa = extrairPartesVersao(a);
+        var pb = extrairPartesVersao(b);
+        var max = Math.max(pa.length, pb.length);
+        for (var i = 0; i < max; i++) {
+          var va = i < pa.length ? pa[i] : 0;
+          var vb = i < pb.length ? pb[i] : 0;
+          if (va !== vb) return va - vb;
+        }
+        return String(a || "").localeCompare(String(b || ""));
+      }
+
+      fetch("https://api.github.com/repos/YuriBorrmann/delrei-site/releases?per_page=30", {
+        headers: { "Accept": "application/vnd.github+json" }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (releases) {
+          if (!releases || !releases.length) return;
+          var validas = [];
+          for (var i = 0; i < releases.length; i++) {
+            if (releases[i] && !releases[i].draft) validas.push(releases[i]);
+          }
+          if (!validas.length) return;
+          validas.sort(function (x, y) {
+            var cmp = compararVersoes(y.tag_name, x.tag_name);
+            if (cmp !== 0) return cmp;
+            var dx = x.published_at ? new Date(x.published_at).getTime() : 0;
+            var dy = y.published_at ? new Date(y.published_at).getTime() : 0;
+            return dy - dx;
+          });
+
+          var container = document.getElementById("updates-list");
+          container.innerHTML = "";
+          var limite = Math.min(validas.length, 4);
+          for (var j = 0; j < limite; j++) {
+            var rel = validas[j];
+            var card = document.createElement("article");
+            card.className = "update-card";
+
+            var head = document.createElement("div");
+            head.className = "update-head";
+
+            var title = document.createElement("span");
+            title.className = "update-title";
+            title.textContent = rel.name || rel.tag_name;
+
+            var date = document.createElement("span");
+            date.className = "update-date";
+            if (rel.published_at) {
+              date.textContent = new Date(rel.published_at).toLocaleDateString("pt-BR");
+            }
+
+            var body = document.createElement("pre");
+            body.className = "update-body";
+            body.textContent = limparNotas(rel.body);
+
+            head.appendChild(title);
+            head.appendChild(date);
+            card.appendChild(head);
+            card.appendChild(body);
+            container.appendChild(card);
+          }
+        })
+        .catch(function () {
+          /* Mantem o card estatico se offline */
+        });
+    })();
+
     (function () {
       var ENDPOINT = "https://auth.delrei.app.br/v1/events";
       function genId() {
@@ -1177,8 +908,7 @@
           a.addEventListener("click", function () {
             if (isDl) {
               var local = "outro";
-              if (a.closest(".topbar")) local = "nav";
-              else if (a.closest(".hero")) local = "hero";
+              if (a.closest(".hero")) local = "hero";
               else if (a.closest("#jogar")) local = "cta";
               else if (a.closest("footer")) local = "footer";
               var dp = { local: local };
@@ -1192,214 +922,40 @@
       }
     })();
 
-    /* Background video controls + scroll scrim */
     (function () {
       var video = document.getElementById("bg-video");
-      var btnPlay = document.getElementById("btn-toggle-play");
+      var btn = document.getElementById("btn-toggle-video");
       var iconPause = document.getElementById("icon-pause");
       var iconPlay = document.getElementById("icon-play");
-      var labelPlay = document.getElementById("label-play");
-      var btnCinema = document.getElementById("btn-toggle-cinema");
-      var labelCinema = document.getElementById("label-cinema");
-      var root = document.documentElement;
+      var label = document.getElementById("label-video");
       var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function atualizarIconeVideo(pausado) {
+      function atualizar(pausado) {
         iconPause.style.display = pausado ? "none" : "block";
         iconPlay.style.display = pausado ? "block" : "none";
-        labelPlay.textContent = pausado ? "Reproduzir" : "Pausar";
-        btnPlay.setAttribute("aria-label", pausado ? "Reproduzir vídeo de fundo" : "Pausar vídeo de fundo");
-        btnPlay.setAttribute("title", pausado ? "Reproduzir vídeo" : "Pausar vídeo");
+        label.textContent = pausado ? "Reproduzir" : "Pausar";
+        btn.setAttribute("aria-label", pausado ? "Reproduzir vídeo de fundo" : "Pausar vídeo de fundo");
+        btn.setAttribute("title", pausado ? "Reproduzir vídeo" : "Pausar vídeo");
       }
 
       if (prefersReduced && video) {
         video.removeAttribute("autoplay");
         video.pause();
-        atualizarIconeVideo(true);
+        atualizar(true);
       }
 
-      btnPlay.addEventListener("click", function () {
+      btn.addEventListener("click", function () {
         if (!video) return;
         if (video.paused) {
           video.play().catch(function () {});
-          atualizarIconeVideo(false);
+          atualizar(false);
           if (window.__delreiTrack) window.__delreiTrack("site_video_acao", { acao: "reproduzir" });
         } else {
           video.pause();
-          atualizarIconeVideo(true);
+          atualizar(true);
           if (window.__delreiTrack) window.__delreiTrack("site_video_acao", { acao: "pausar" });
         }
       });
-
-      btnCinema.addEventListener("click", function () {
-        var ativo = document.body.classList.toggle("cinema-mode");
-        labelCinema.textContent = ativo ? "Mostrar site" : "Só gameplay";
-        btnCinema.setAttribute("aria-label", ativo ? "Mostrar conteúdo do site" : "Mostrar apenas gameplay");
-        btnCinema.setAttribute("title", ativo ? "Mostrar site" : "Só gameplay");
-        if (ativo && video && video.paused) {
-          video.play().catch(function () {});
-          atualizarIconeVideo(false);
-        }
-        if (window.__delreiTrack) window.__delreiTrack("site_video_acao", { acao: "cinema", ativo: ativo });
-      });
-
-      function atualizarScroll() {
-        var y = window.scrollY || window.pageYOffset || 0;
-        var p = Math.min(1, Math.max(0, y / 520));
-        root.style.setProperty("--scroll-dim", (p * 0.50).toFixed(3));
-        root.style.setProperty("--scroll-blur", (p * 3).toFixed(2) + "px");
-      }
-      atualizarScroll();
-      window.addEventListener("scroll", atualizarScroll, { passive: true });
-    })();
-
-    /* Gallery lightbox */
-    (function () {
-      var lb = document.getElementById("lightbox");
-      var lbImg = document.getElementById("lightbox-img");
-      var lbCap = document.getElementById("lightbox-cap");
-      var lbClose = document.getElementById("lightbox-close");
-      var cards = document.querySelectorAll(".shot-card");
-
-      function abrir(src, cap) {
-        lbImg.src = src;
-        lbImg.alt = cap || "";
-        lbCap.textContent = cap || "";
-        lb.classList.add("open");
-      }
-
-      function fechar() {
-        lb.classList.remove("open");
-        lbImg.src = "";
-      }
-
-      for (var i = 0; i < cards.length; i++) {
-        (function (btn) {
-          btn.addEventListener("click", function () {
-            abrir(btn.getAttribute("data-shot-src"), btn.getAttribute("data-shot-caption"));
-          });
-        })(cards[i]);
-      }
-
-      lbClose.addEventListener("click", fechar);
-      lb.addEventListener("click", function (e) {
-        if (e.target === lb) fechar();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && lb.classList.contains("open")) fechar();
-      });
-    })();
-
-    /* GitHub releases -> live version pill + tabbed patch notes */
-    (function () {
-      function limparNotas(texto) {
-        if (!texto) return "Melhorias e correções gerais.";
-        var linhas = texto.replace(/\r\n/g, "\n").split("\n");
-        var filtradas = [];
-        for (var i = 0; i < linhas.length; i++) {
-          var l = linhas[i].trim();
-          if (!l) {
-            if (filtradas.length > 0 && filtradas[filtradas.length - 1] !== "") {
-              filtradas.push("");
-            }
-            continue;
-          }
-          if (/^Aviso:\s*build publicada em modo/i.test(l)) continue;
-          if (/^Para jogar:\s*baixe/i.test(l)) continue;
-          if (/^Build de teste/i.test(l)) continue;
-          filtradas.push(l.replace(/`/g, "").replace(/\*\*/g, ""));
-        }
-        var out = filtradas.join("\n").trim();
-        return out || "Melhorias de estabilidade, equilíbrio e correções gerais.";
-      }
-
-      function extrairPartesVersao(v) {
-        if (!v) return [];
-        var s = String(v).trim().replace(/^v/i, "");
-        var tokens = s.split(/[.\-+]+/);
-        var out = [];
-        for (var i = 0; i < tokens.length; i++) {
-          if (/^\d+$/.test(tokens[i])) out.push(parseInt(tokens[i], 10));
-        }
-        return out;
-      }
-
-      function compararVersoes(a, b) {
-        var pa = extrairPartesVersao(a);
-        var pb = extrairPartesVersao(b);
-        var max = Math.max(pa.length, pb.length);
-        for (var i = 0; i < max; i++) {
-          var va = i < pa.length ? pa[i] : 0;
-          var vb = i < pb.length ? pb[i] : 0;
-          if (va !== vb) return va - vb;
-        }
-        return String(a || "").localeCompare(String(b || ""));
-      }
-
-      fetch("https://api.github.com/repos/YuriBorrmann/delrei-site/releases?per_page=30", {
-        headers: { "Accept": "application/vnd.github+json" }
-      })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (releases) {
-          if (!releases || !releases.length) return;
-          var validas = [];
-          for (var i = 0; i < releases.length; i++) {
-            if (releases[i] && !releases[i].draft) validas.push(releases[i]);
-          }
-          if (!validas.length) return;
-          validas.sort(function (x, y) {
-            var cmp = compararVersoes(y.tag_name, x.tag_name);
-            if (cmp !== 0) return cmp;
-            var dx = x.published_at ? new Date(x.published_at).getTime() : 0;
-            var dy = y.published_at ? new Date(y.published_at).getTime() : 0;
-            return dy - dx;
-          });
-
-          var recente = validas.slice(0, 4);
-          var versionText = document.getElementById("version-text");
-          if (versionText && recente[0] && recente[0].tag_name) {
-            versionText.textContent = recente[0].tag_name;
-          }
-
-          var tabsEl = document.getElementById("updates-tabs");
-          var titleEl = document.getElementById("update-title");
-          var dateEl = document.getElementById("update-date");
-          var bodyEl = document.getElementById("update-body");
-          tabsEl.innerHTML = "";
-
-          function selecionar(idx) {
-            var rel = recente[idx];
-            if (!rel) return;
-            var botoes = tabsEl.querySelectorAll(".tab-btn");
-            for (var k = 0; k < botoes.length; k++) {
-              botoes[k].setAttribute("aria-selected", k === idx ? "true" : "false");
-            }
-            titleEl.textContent = rel.name || rel.tag_name;
-            dateEl.textContent = rel.published_at
-              ? new Date(rel.published_at).toLocaleDateString("pt-BR")
-              : "";
-            bodyEl.textContent = limparNotas(rel.body);
-          }
-
-          for (var j = 0; j < recente.length; j++) {
-            (function (idx) {
-              var rel = recente[idx];
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "tab-btn";
-              btn.setAttribute("role", "tab");
-              btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
-              btn.textContent = String(rel.tag_name || rel.name || "").replace(/^v/i, "");
-              btn.addEventListener("click", function () { selecionar(idx); });
-              tabsEl.appendChild(btn);
-            })(j);
-          }
-
-          selecionar(0);
-        })
-        .catch(function () {
-          /* Mantem o fallback estatico se offline */
-        });
     })();
   </script>
 </body>
