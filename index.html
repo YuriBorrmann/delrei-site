@@ -997,6 +997,110 @@
           /* Mantem o card estatico se offline */
         });
     })();
+
+    (function () {
+      var ENDPOINT = "https://auth.delrei.app.br/v1/events";
+      function genId() {
+        try {
+          var arr = new Uint8Array(16);
+          crypto.getRandomValues(arr);
+          var s = "";
+          for (var i = 0; i < arr.length; i++) s += ("0" + arr[i].toString(16)).slice(-2);
+          return s;
+        } catch (e) {
+          return String(Date.now()) + Math.random().toString(16).slice(2, 10);
+        }
+      }
+      function lerOuCriar(store, key) {
+        try {
+          var v = store.getItem(key);
+          if (!v) { v = genId(); store.setItem(key, v); }
+          return v;
+        } catch (e) {
+          return genId();
+        }
+      }
+      var vid = lerOuCriar(window.localStorage, "delrei_vid");
+      var sid = lerOuCriar(window.sessionStorage, "delrei_sid");
+      var params = new URLSearchParams(window.location.search || "");
+      var utms = {};
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"].forEach(function (k) {
+        var val = params.get(k);
+        if (val) utms[k] = val.slice(0, 120);
+      });
+
+      function enviar(nome, props) {
+        try {
+          var body = JSON.stringify({
+            event_name: nome,
+            source: "site",
+            install_id: vid,
+            session_id: sid,
+            app_version: "web",
+            props: props || {}
+          });
+          if (navigator.sendBeacon) {
+            var blob = new Blob([body], { type: "application/json" });
+            if (navigator.sendBeacon(ENDPOINT, blob)) return;
+          }
+          fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: body,
+            keepalive: true,
+            mode: "cors"
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      var visitaProps = {
+        path: (window.location.pathname || "/").slice(0, 120),
+        referrer: (document.referrer || "").slice(0, 240),
+        lang: (navigator.language || "").slice(0, 20),
+        viewport: window.innerWidth + "x" + window.innerHeight,
+        mobile: /Mobi|Android|iPhone/i.test(navigator.userAgent || "")
+      };
+      for (var uk in utms) visitaProps[uk] = utms[uk];
+      enviar("site_visita", visitaProps);
+
+      if ("IntersectionObserver" in window) {
+        var vistas = {};
+        var obs = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            var en = entries[i];
+            if (en.isIntersecting && en.target.id && !vistas[en.target.id]) {
+              vistas[en.target.id] = true;
+              enviar("site_secao", { secao: en.target.id });
+            }
+          }
+        }, { threshold: 0.35 });
+        ["reinos", "classes", "conteudo", "jogar", "atualizacoes"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) obs.observe(el);
+        });
+      }
+
+      var links = document.querySelectorAll("a[href]");
+      for (var li = 0; li < links.length; li++) {
+        (function (a) {
+          var href = a.getAttribute("href") || "";
+          var isDl = href.indexOf("DelReiLauncher.exe") >= 0;
+          a.addEventListener("click", function () {
+            if (isDl) {
+              var local = "outro";
+              if (a.closest(".hero")) local = "hero";
+              else if (a.closest("#jogar")) local = "cta";
+              else if (a.closest("footer")) local = "footer";
+              var dp = { local: local };
+              for (var k in utms) dp[k] = utms[k];
+              enviar("site_clique_download", dp);
+            } else {
+              enviar("site_clique_link", { href: href.slice(0, 120), texto: (a.textContent || "").trim().slice(0, 60) });
+            }
+          });
+        })(links[li]);
+      }
+    })();
   </script>
 </body>
 </html>
